@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Your Name – Portfolio</title>
+  <meta name="description" content="Personal portfolio of Your Name: projects, skills, resume and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================
+       CSS: Model Solution
+       - Design tokens (CSS variables)
+       - Reset & base
+       - Layout & sections
+       - Components (buttons, cards, chips)
+       - Utilities & animations
+       - Responsive rules
+       ===================== */
+
+    :root {
+      --bg: #0b0d12;
+      --panel: #121621;
+      --text: #f5f7fb;
+      --muted: #b6bed2;
+      --brand: #7c5cff;
+      --brand-2: #00e5a8;
+      --ring: #2a3143;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --maxw: 1100px;
+      --edge: 20px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --text: #0c1020;
+      --muted: #51607a;
+      --brand: #5a42ff;
+      --brand-2: #00c79a;
+      --ring: #e9eef6;
+      --shadow: 0 10px 30px rgba(16,24,40,.08);
+    }
+
+    /* Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: var(--text); background: radial-gradient(1200px 1200px at 90% -10%, rgba(124,92,255,.25), transparent 50%),
+      radial-gradient(800px 800px at -10% 10%, rgba(0,229,168,.2), transparent 45%), var(--bg);
+      line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Layout */
+    .container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--edge); }
+    header {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.1) blur(8px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid var(--ring);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
+    .logo {
+      inline-size: 34px; block-size: 34px; border-radius: 10px; background: conic-gradient(from 200deg, var(--brand), var(--brand-2));
+      box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--panel) 70%, transparent);
+    }
+    .nav a { padding: 8px 12px; border-radius: 999px; color: var(--muted); font-weight: 600; }
+    .nav a:hover { color: var(--text); background: color-mix(in oklab, var(--panel) 85%, transparent); }
+    .nav-cta { background: linear-gradient(90deg, var(--brand), var(--brand-2)); color: #fff !important; box-shadow: var(--shadow); }
+
+    .toolbar { display: flex; align-items: center; gap: 8px; }
+    .toggle {
+      border: 1px solid var(--ring); background: var(--panel); color: var(--text); border-radius: 999px; padding: 8px 12px; cursor: pointer; font-weight: 600;
+    }
+
+    main { display: grid; gap: 48px; }
+
+    /* Hero */
+    .hero { padding: 64px 0 24px; display: grid; gap: 28px; align-items: center; grid-template-columns: 1.1fr .9fr; }
+    .hero-card {
+      background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 70%, transparent), var(--panel));
+      border: 1px solid var(--ring); border-radius: var(--radius); padding: clamp(18px, 3vw, 28px); box-shadow: var(--shadow);
+    }
+    .kicker { text-transform: uppercase; font-size: 12px; letter-spacing: 1.8px; color: var(--muted); font-weight: 700; }
+    h1 { margin: 8px 0 12px; font-size: clamp(28px, 4.6vw, 48px); line-height: 1.1; }
+    .lead { font-size: clamp(15px, 2vw, 18px); color: var(--muted); }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border-radius: 999px; font-weight: 700; border: 1px solid var(--ring); background: var(--panel); }
+    .btn.primary { background: linear-gradient(90deg, var(--brand), var(--brand-2)); border: 0; color: #fff; }
+
+    .hero-visual { position: relative; }
+    .profile {
+      aspect-ratio: 1/1; border-radius: calc(var(--radius) + 12px);
+      background: radial-gradient(400px 200px at 40% 20%, color-mix(in oklab, var(--brand) 25%, transparent) 0 50%, transparent 60%),
+                  linear-gradient(180deg, color-mix(in oklab, var(--panel) 70%, transparent), var(--panel));
+      border: 1px solid var(--ring); box-shadow: var(--shadow); overflow: hidden; display: grid; place-items: center;
+    }
+    .profile svg { width: 65%; opacity: .9; }
+
+    /* Sections */
+    section { padding: 18px 0 0; }
+    .section-title { font-size: clamp(22px, 3vw, 32px); margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+
+    /* About */
+    .about { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    .about .card { background: var(--panel); border: 1px solid var(--ring); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+
+    /* Skills */
+    .skills { display: grid; gap: 12px; grid-template-columns: repeat(12, 1fr); }
+    .chip { grid-column: span 3; padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--ring); font-weight: 700; text-align: center; }
+
+    /* Projects */
+    .projects-grid { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+    .card { background: var(--panel); border: 1px solid var(--ring); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .card .thumb { aspect-ratio: 16/9; background: linear-gradient(120deg, color-mix(in oklab, var(--brand) 30%, transparent), color-mix(in oklab, var(--brand-2) 30%, transparent)); display: grid; place-items: center; }
+    .card .thumb svg { width: 40%; opacity: .9; }
+    .card .content { padding: 14px 16px; display: grid; gap: 8px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag { padding: 4px 8px; border-radius: 999px; background: color-mix(in oklab, var(--panel) 85%, transparent); border: 1px dashed var(--ring); color: var(--muted); font-weight: 700; font-size: 12px; }
+
+    /* Testimonials */
+    .testimonials { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+    .quote { padding: 16px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--ring); box-shadow: var(--shadow); }
+    .quote .who { margin-top: 8px; color: var(--muted); font-weight: 700; }
+
+    /* Contact */
+    form { display: grid; gap: 12px; }
+    .field { display: grid; gap: 6px; }
+    .input, textarea { background: var(--panel); border: 1px solid var(--ring); border-radius: 12px; padding: 12px 14px; color: var(--text); }
+    textarea { min-height: 120px; resize: vertical; }
+
+    .footer { margin: 28px 0 40px; color: var(--muted); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--ring); padding-top: 16px; }
+
+    /* Utilities */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .grid-2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+
+    /* Animations */
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; }
+      .projects-grid, .testimonials { grid-template-columns: repeat(2, 1fr); }
+      .skills .chip { grid-column: span 4; }
+    }
+    @media (max-width: 640px) {
+      .nav { height: auto; padding: 10px 0; gap: 8px; flex-wrap: wrap; }
+      .projects-grid, .testimonials { grid-template-columns: 1fr; }
+      .skills .chip { grid-column: span 6; }
+      .footer { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <a href="#top" class="site">Your Name</a>
+      </div>
+
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+
+      <div class="toolbar">
+        <button id="themeToggle" class="toggle" aria-pressed="false" aria-label="Toggle theme">🌗 Theme</button>
+        <a href="#" class="toggle" download>⬇ Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card reveal">
+        <div class="kicker">PORTFOLIO</div>
+        <h1>Hello, I’m <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Your Name</span> — Front‑End Developer</h1>
+        <p class="lead">I craft fast, accessible web experiences with delightful details. I love design systems, performance, and shipping features that users actually feel.</p>
+        <div class="cta-row">
+          <a href="#projects" class="btn primary">View Projects</a>
+          <a href="#contact" class="btn">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="profile">
+          <!-- Inline SVG avatar placeholder -->
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Profile illustration">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="currentColor" />
+                <stop offset="1" stop-color="currentColor" stop-opacity=".6"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="16"/>
+            <circle cx="100" cy="82" r="28" fill="url(#g1)"/>
+            <rect x="42" y="118" width="116" height="58" rx="24" fill="url(#g1)"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="reveal">
+      <h2 class="section-title">About</h2>
+      <div class="about">
+        <div class="card">
+          <p>With <strong>3+ years</strong> building web apps, I specialize in modern UI engineering: semantic HTML, accessible components, and CSS architecture. I value clear communication, maintainability, and performance budgets.</p>
+        </div>
+        <div class="card">
+          <ul>
+            <li>📍 Based in Your City</li>
+            <li>💼 Currently at Company, previously at Place</li>
+            <li>🎯 Open to freelance & remote opportunities</li>
+            <li>🧰 Tech: HTML, CSS, JS, TypeScript, React, Node</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills">
+        <div class="chip">HTML5 / Semantics</div>
+        <div class="chip">CSS / Tailwind / Sass</div>
+        <div class="chip">JavaScript / TypeScript</div>
+        <div class="chip">React / Next.js</div>
+        <div class="chip">Node / Express</div>
+        <div class="chip">Accessibility (a11y)</div>
+        <div class="chip">Design Systems</div>
+        <div class="chip">Testing (Jest/RTL)</div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid" id="projectGrid">
+        <!-- Card 1 -->
+        <article class="card" data-tags="react api ui">
+          <div class="thumb">
+            <svg viewBox="0 0 100 100"><rect x="12" y="22" width="76" height="56" rx="8" fill="currentColor"/></svg>
+          </div>
+          <div class="content">
+            <h3>Weather Dashboard</h3>
+            <p class="muted">A progressive web app for forecasts with offline cache and theme sync.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">Service Worker</span><span class="tag">Charts</span></div>
+            <div>
+              <a href="#" class="btn">Live</a>
+              <a href="#" class="btn">Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- Card 2 -->
+        <article class="card" data-tags="nextjs cms seo">
+          <div class="thumb">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="currentColor"/></svg>
+          </div>
+          <div class="content">
+            <h3>Marketing Site</h3>
+            <p class="muted">Lightning-fast statically generated pages powered by headless CMS.</p>
+            <div class="tags"><span class="tag">Next.js</span><span class="tag">Headless CMS</span><span class="tag">SEO</span></div>
+            <div>
+              <a href="#" class="btn">Live</a>
+              <a href="#" class="btn">Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- Card 3 -->
+        <article class="card" data-tags="node api db">
+          <div class="thumb">
+            <svg viewBox="0 0 100 100"><path d="M20 28h60v12H20zM20 48h60v12H20zM20 68h60v12H20z" fill="currentColor"/></svg>
+          </div>
+          <div class="content">
+            <h3>Notes API</h3>
+            <p class="muted">RESTful API with JWT auth and rate-limiting, deployed on Fly.io.</p>
+            <div class="tags"><span class="tag">Node</span><span class="tag">Express</span><span class="tag">Postgres</span></div>
+            <div>
+              <a href="#" class="btn">Docs</a>
+              <a href="#" class="btn">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="reveal">
+      <h2 class="section-title">Testimonials</h2>
+      <div class="testimonials">
+        <div class="quote">“Delivers pixel-perfect features and clean code. A joy to collaborate with.”<div class="who">— Design Lead, Company</div></div>
+        <div class="quote">“Balances speed and quality, and communicates clearly with stakeholders.”<div class="who">— PM, Startup</div></div>
+        <div class="quote">“Raised our Lighthouse scores by 30+. Would hire again.”<div class="who">— CTO, SaaS</div></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <h2 class="section-title">Contact</h2>
+      <div class="grid-2">
+        <form id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" class="input" placeholder="Jane Doe" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" class="input" placeholder="jane@email.com" required />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project…" required></textarea>
+          </div>
+          <button class="btn primary" type="submit">Send message</button>
+          <p id="formStatus" class="muted" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="card">
+          <p><strong>Email:</strong> you@domain.com</p>
+          <p><strong>LinkedIn:</strong> linkedin.com/in/yourname</p>
+          <p><strong>GitHub:</strong> github.com/yourname</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <span>© <span id="year"></span> Your Name</span>
+      <span class="muted">Built with semantic HTML, modern CSS and vanilla JS.</span>
+    </div>
+  </main>
+
+  <script>
+    /* =====================
+       JS: Model Solution
+       - Theme toggle (persist to localStorage)
+       - Reveal on scroll (IntersectionObserver)
+       - Contact form validation (client-side)
+       - Simple project filter demo (by tag)
+       ===================== */
+
+    // Theme handling
+    const root = document.documentElement;
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      root.setAttribute('data-theme', savedTheme);
+    } else if (prefersLight.matches) {
+      root.setAttribute('data-theme', 'light');
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', current);
+      localStorage.setItem('theme', current);
+      const pressed = current === 'light' ? 'true' : 'false';
+      document.getElementById('themeToggle').setAttribute('aria-pressed', pressed);
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form validation (client-only demo)
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const name = formData.get('name').toString().trim();
+      const email = formData.get('email').toString().trim();
+      const message = formData.get('message').toString().trim();
+
+      // Basic validations
+      if (!name || !email || !message) {
+        status.textContent = 'Please fill out all fields.';
+        return;
+      }
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailOk) {
+        status.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      // Simulate success
+      status.textContent = 'Thanks! Your message has been sent.';
+      form.reset();
+    });
+
+    // (Optional) Simple project filter by tag (type in the console):
+    // filterProjects('react')
+    window.filterProjects = function(tag) {
+      const cards = document.querySelectorAll('#projectGrid .card');
+      cards.forEach(card => {
+        const tags = card.getAttribute('data-tags') || '';
+        card.style.display = tags.includes(tag) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
